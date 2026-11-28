@@ -6,12 +6,14 @@
 <title>DataForge NoSQL — el generador que aprende de tus datos</title>
 <meta name="description" content="Lee una muestra incompleta, genera los registros que faltan y exporta a MongoDB, Redis, Cassandra y Neo4j. SI-783 Base de Datos II, UPT 2026-II.">
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Inter:wght@300..800&family=JetBrains+Mono:wght@100..800&display=swap');
   :root{
     --navy:#071A34; --navy-2:#0C2A4F; --blue:#2563EB; --blue-deep:#1D4ED8;
     --celeste:#38BDF8; --celeste-soft:#E0F2FE; --blue-soft:#DBEAFE;
     --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --paper:#F8FAFC; --white:#fff;
-    --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
-    --sans:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    --display:'Oswald','Arial Narrow',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
     --pad:clamp(18px,4vw,52px);
   }
   *{box-sizing:border-box}
@@ -29,7 +31,7 @@
   /* ---------- barra ---------- */
   .top{position:sticky;top:0;z-index:100;background:rgba(7,26,52,.94);border-bottom:1px solid rgba(56,189,248,.22);backdrop-filter:blur(10px);color:#E2E8F0}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:62px}
-  .brand{display:flex;align-items:center;gap:10px;color:#fff;border:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;border:0;font-family:var(--display);font-size:20px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
   .brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font-style:normal;font-size:15px}
   .brand b{color:var(--celeste)}
   .top nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -44,7 +46,7 @@
   .eyebrow{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:26px}
   .eyebrow span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#93C5FD}
   .eyebrow span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--celeste);margin-right:9px;vertical-align:middle}
-  h1{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:0 0 24px;text-transform:none}
+  h1{font-family:var(--display);font-size:clamp(48px,7.6vw,98px);line-height:1.04;letter-spacing:-.02em;font-weight:500;margin:0 0 24px;text-transform:none}
   h1 span{color:var(--celeste)}
   .lead{font-size:clamp(16px,1.6vw,19px);max-width:58ch;color:#BFD3E8;margin:0 0 32px}
   .lead b{color:#fff}
@@ -65,19 +67,19 @@
   .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .stats div{padding:24px 22px 24px 0;border-right:1px solid var(--line)}
   .stats div:last-child{border-right:0}
-  .stats b{display:block;font-size:clamp(28px,3.6vw,42px);line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+  .stats b{display:block;font-family:var(--display);font-size:clamp(32px,4vw,48px);line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--navy)}
   .stats b i{font-style:normal;color:var(--blue)}
   .stats span{display:block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- secciones ---------- */
   section{padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--line);scroll-margin-top:62px}
-  h2{font-size:clamp(28px,4vw,48px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:0 0 12px;color:var(--navy)}
+  h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:500;margin:0 0 12px;color:var(--navy)}
   h2 small{display:block;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.6;color:var(--muted);margin-top:12px;max-width:68ch}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:34px}
   .feature{border:1px solid var(--line);border-radius:10px;background:#fff;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
   .feature:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,99,235,.09)}
   .feature .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
-  .feature h3{margin:0;font-size:19px;letter-spacing:-.01em;color:var(--navy)}
+  .feature h3{margin:0;font-family:var(--display);font-size:23px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;color:var(--navy)}
   .feature p{margin:0;font-size:14px;color:#334155}
   .feature code{font-family:var(--mono);font-size:12px;color:var(--blue-deep);overflow-wrap:anywhere}
 
@@ -90,12 +92,12 @@
   .chain{counter-reset:c;display:flex;flex-direction:column;gap:10px}
   .chain div{counter-increment:c;border:1px solid rgba(56,189,248,.25);border-radius:8px;padding:12px 16px;background:rgba(56,189,248,.06)}
   .chain div:before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--celeste);margin-right:12px}
-  .chain b{font-size:14px}
+  .chain b{font-family:var(--display);font-size:19px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
   .chain p{margin:4px 0 0 34px;font-size:13px;color:#A8C4DE}
   .motors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .motor{border:1px solid rgba(56,189,248,.25);border-radius:8px;padding:14px;background:rgba(255,255,255,.04)}
   .motor span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--celeste)}
-  .motor b{display:block;margin:6px 0 4px;font-size:16px;color:#fff}
+  .motor b{display:block;margin:6px 0 4px;font-family:var(--display);font-size:22px;font-weight:500;color:#fff}
   .motor p{margin:0;font-size:13px;color:#A8C4DE}
   .motor code{font-family:var(--mono);font-size:11px;color:#BFDBFE}
 
